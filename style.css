@@ -1,0 +1,88 @@
+/* Paleta inspirada no tema "Navy and Ivory (terminal.sexy)" do WezTerm,
+   com o fundo #0f1520 da configuração local. */
+:root {
+  --bg: #0f1520;
+  --fg: #e8dfd6;
+  --muted: #beb090;
+  --cyan: #44b5b1;
+  --green: #7cbf9e;
+  --yellow: #f2f1b9;
+  --pink: #ff5879;
+  --surface: #032c36;
+  --mono: "MesloLGM Nerd Font Mono", "MesloLGM Nerd Font", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  text-align: center;
+}
+
+main {
+  max-width: 46rem;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+h1 code {
+  font-family: inherit;
+  color: var(--cyan);
+  background: var(--surface);
+  padding: 0 0.25em;
+  border-radius: 0.15em;
+}
+
+p {
+  margin-top: 1.75rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.6em 1.2em;
+  border: 2px solid var(--pink);
+  border-radius: 0.3em;
+  color: var(--pink);
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  letter-spacing: 0.2em;
+}
+
+.status::after {
+  content: "_";
+  margin-left: 0.1em;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status::after { animation: none; }
+}
